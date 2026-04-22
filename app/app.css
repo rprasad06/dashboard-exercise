@@ -8,9 +8,29 @@
 
 html,
 body {
-  @apply bg-white;
+  @apply bg-white text-gray-900;
 
   @media (prefers-color-scheme: light) {
     color-scheme: light;
   }
+}
+
+h1 {
+  @apply text-4xl font-bold tracking-tight leading-tight;
+}
+
+h2 {
+  @apply text-2xl font-semibold tracking-tight leading-snug;
+}
+
+h3 {
+  @apply text-lg font-semibold leading-snug;
+}
+
+p {
+  @apply text-sm leading-relaxed text-gray-700;
+}
+
+i {
+  @apply text-sm leading-relaxed text-gray-700 italic;
 }
