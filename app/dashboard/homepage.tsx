@@ -24,8 +24,8 @@ export function Homepage() {
         <p>Company Name Dashboard</p>
 
       </header>
-      <div id="body-content" className="flex flex-1 w-full h-full flex-row">
-        <div id="tank-selection" className="w-[20dvw] min-h-full flex flex-col gap-4 p-4 bg-white shadow-xl">
+      <div id="body-content" className="flex flex-1 w-full h-full p-4 gap-4 flex-row">
+        <div id="tank-selection" className="w-[20dvw] min-h-full flex flex-col gap-4 p-4 bg-white shadow-default rounded-lg">
 
           <DateRangePicker
             onUpdate={({ range }) => setDateRange(range)}

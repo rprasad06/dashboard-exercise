@@ -152,8 +152,8 @@ function Chart({ segmentType, tankProps }: ChartProps) {
           style={{ left: hoveredSegment.x + 200, top: hoveredSegment.y + 170 }}
         >
           <p className="font-semibold">Tank {hoveredSegment.tank}: {getSessions({ ...tankProps, tanks: [hoveredSegment.tank]}).length} cycles</p>
-          <p className="text-gray-500">Average cycle {segmentType} savings: {avgSessions(segmentType, hoveredSegment.tank, "savings")}</p>
-          <p className="text-gray-500">Average cycle {segmentType} usage: {avgSessions(segmentType, hoveredSegment.tank, "total")}</p>
+          <p className="text-gray-500">Average {segmentType} saved per cycle: {avgSessions(segmentType, hoveredSegment.tank, "savings")}</p>
+          <p className="text-gray-500">Average {segmentType} usage per cycle: {avgSessions(segmentType, hoveredSegment.tank, "total")}</p>
         </div>
       )}
     </div>
@@ -164,8 +164,16 @@ export function Dashboard(props: TankProps) {
   const tankStats = getTankStats(props);
   const [segmentType, setSegmentType] = useState<"water" | "energy" | "time">("water");
 
+  if (getSessions(props).length == 0) {
+    return (
+      <div className="w-full min-h-full flex flex-1 flex-row items-center justify-center">
+        No data - please adjust filters.
+      </div>
+    )
+  }
+
   return (
-    <div id="segment-container" className="w-full min-h-full flex flex-1 flex-row gap-4 p-4">
+    <div id="segment-container" className="w-full min-h-full flex flex-1 flex-row gap-4">
 
         <div id="metrics-display" className="w-[30dvw] min-h-full flex flex-col gap-4 justify-between
                                             *:w-full *:flex *:flex-col *:flex-1 *:p-6 *:gap-2 *:shadow-default *:rounded-lg">
