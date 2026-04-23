@@ -25,7 +25,7 @@ const formatSeconds = (s: number) => {
   const h = Math.floor(s / 3600);
   const m = Math.floor((s % 3600) / 60);
   const sec = Math.floor(s % 60);
-  return `${h}h ${m}m ${sec}s`;
+  return (h > 0) ? `${h}h ${m}m ${sec}s` : `${m}m ${sec}s`;
 }
 
 
@@ -46,12 +46,24 @@ function Segment({ segmentType, tankStats }: SegmentProps) {
 
   const proportion = (100 * rawSavings / (rawSavings + rawTotals)).toFixed(2);
 
+  const statText = {
+    water: "used in total",
+    energy: "used in total",
+    time: "elapsed in total"
+  }
+
+  const reductionText = {
+    water: "reduction in water usage",
+    energy: "reduction in energy usage",
+    time: "reduction in total cycle time"
+  }
+
   return (
     <div>
-      <i>{label} usage</i>
+      <i>{label} metrics</i>
       <h1>{savingStat} saved</h1>
-      <p>{totalStat} used in total</p>
-      <p><span className="text-green-700">{proportion}%</span> reduction in {label} use</p>
+      <p>{totalStat} {statText[segmentType]}</p>
+      <p><span className="text-green-700">{proportion}%</span> {reductionText[segmentType]}</p>
     </div>
   );
 }
@@ -77,7 +89,7 @@ function Chart({ segmentType, tankProps }: ChartProps) {
 
     const g = svg.append("g").attr("transform", `translate(${width / 2}, ${height / 2})`);
 
-    const color = d3.scaleOrdinal(d3.schemeTableau10);
+
 
     const pie = d3.pie<{ tank: number; value: number }>().value((d) => d.value).sort(null);
     const arc = d3.arc<d3.PieArcDatum<{ tank: number; value: number }>>()
@@ -89,7 +101,7 @@ function Chart({ segmentType, tankProps }: ChartProps) {
       .enter()
       .append("path")
       .attr("d", arc)
-      .attr("fill", (d) => color(String(d.data.tank)))
+      .attr("fill", (d) => d3.schemeTableau10[d.data.tank - 1])
       .attr("stroke", "white")
       .attr("stroke-width", 2);
 
