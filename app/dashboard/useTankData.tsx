@@ -53,7 +53,12 @@ const sessions: Session[] = csvParse(tankData, (d) => ({
   metricsWater: parseNum(d.metrics_water),
 }));
 
-export const earliestTime: Date = sessions[0].startTime;
+export const earliestDate: Date = sessions[0].startTime;
+
+export const latestDate: Date = sessions.reduce(
+  (max, s) => (s.startTime > max ? s.startTime : max),
+  sessions[0].startTime
+);
 
 export function getSessions(
   {tanks, startDate, endDate}: TankProps

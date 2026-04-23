@@ -44,11 +44,14 @@ function Segment({ segmentType, tankStats }: SegmentProps) {
   const rawTotals = tankStats.totalUsage[segmentType];
   const totalStat = segmentType === "time" ? formatSeconds(rawTotals) : rawTotals.toLocaleString() + " " + unit;
 
+  const proportion = (100 * rawSavings / (rawSavings + rawTotals)).toFixed(2);
+
   return (
     <div>
       <i>{label} usage</i>
       <h1>{savingStat} saved</h1>
       <p>{totalStat} used in total</p>
+      <p><span className="text-green-700">{proportion}%</span> reduction in {label} use</p>
     </div>
   );
 }

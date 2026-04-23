@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ToggleGroup, ToggleGroupItem } from "~/components/ui/toggle-group";
 import { Dashboard } from "./dashboard";
 import { DateRangePicker } from "~/components/ui/date-picker"
-import { earliestTime } from "./useTankData";
+import { earliestDate, latestDate } from "./useTankData";
 
 const ALL_TANKS = [1, 2, 3, 4];
 
@@ -10,8 +10,8 @@ export function Homepage() {
   const [selectedTanks, setSelectedTanks] = useState<number[]>(ALL_TANKS);
 
   const [dateRange, setDateRange] = useState<{ from: Date; to?: Date }>({
-    from: earliestTime,
-    to: new Date(new Date().setHours(0, 0, 0, 0)),
+    from: earliestDate,
+    to: latestDate
   });
   
 
