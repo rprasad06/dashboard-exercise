@@ -53,7 +53,14 @@ const sessions: Session[] = csvParse(tankData, (d) => ({
   metricsWater: parseNum(d.metrics_water),
 }));
 
-export const earliestDate: Date = sessions[0].startTime;
+export const allTanks: number[] = [...new Set(sessions.map((s) => parseInt(s.tankName.replace("Tank ", ""))))]
+  .filter((n) => !isNaN(n))
+  .sort((a, b) => a - b);
+
+  export const earliestDate: Date = sessions.reduce(
+    (min, s) => (s.startTime < min ? s.startTime : min),
+    sessions[0].startTime
+  );
 
 export const latestDate: Date = sessions.reduce(
   (max, s) => (s.startTime > max ? s.startTime : max),

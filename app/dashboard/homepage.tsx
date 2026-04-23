@@ -2,10 +2,8 @@ import { useState } from "react";
 import { ToggleGroup, ToggleGroupItem } from "~/components/ui/toggle-group";
 import { Dashboard } from "./dashboard";
 import { DateRangePicker } from "~/components/ui/date-picker"
-import { earliestDate, latestDate } from "./useTankData";
+import { earliestDate, latestDate, allTanks as ALL_TANKS } from "./useTankData";
 import * as d3 from "d3";
-
-const ALL_TANKS = [1, 2, 3, 4];
 
 export function Homepage() {
   const [selectedTanks, setSelectedTanks] = useState<number[]>(ALL_TANKS);
