@@ -267,8 +267,7 @@ export const DateRangePicker: FC<DateRangePickerProps> & {
         setIsOpen(open)
       }}
     >
-      <PopoverTrigger>
-        <Button size={'lg'} variant="outline">
+      <PopoverTrigger render={<Button size={'lg'} variant="outline" />}>
           <div className="text-right">
             <div className="py-1">
               <div>{`${formatDate(range.from, locale)}${
@@ -279,7 +278,6 @@ export const DateRangePicker: FC<DateRangePickerProps> & {
           <div className="pl-1 opacity-60 -mr-2 scale-125">
             {isOpen ? (<ChevronUpIcon width={24} />) : (<ChevronDownIcon width={24} />)}
           </div>
-        </Button>
       </PopoverTrigger>
       <PopoverContent align={align} className="w-auto">
         <div className="flex py-2">
