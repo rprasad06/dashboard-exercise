@@ -121,8 +121,7 @@ function Chart({ segmentType, tankProps }: ChartProps) {
       .attr("stroke", "white")
       .attr("stroke-width", 2)
       .on("mousemove", (event: MouseEvent, d) => {
-        const rect = svgRef.current!.getBoundingClientRect();
-        setHoveredSegment({ tank: d.data.tank, x: event.clientX - rect.left, y: event.clientY - rect.top });
+        setHoveredSegment({ tank: d.data.tank, x: event.clientX, y: event.clientY });
       })
       .on("mouseleave", () => setHoveredSegment(null));
 
@@ -137,8 +136,7 @@ function Chart({ segmentType, tankProps }: ChartProps) {
       .attr("fill", "white")
       .text((d) => `Tank ${d.data.tank}`)
       .on("mousemove", (event: MouseEvent, d) => {
-        const rect = svgRef.current!.getBoundingClientRect();
-        setHoveredSegment({ tank: d.data.tank, x: event.clientX - rect.left, y: event.clientY - rect.top });
+        setHoveredSegment({ tank: d.data.tank, x: event.clientX, y: event.clientY });
       })
       .on("mouseleave", () => setHoveredSegment(null));
   }, [data, segmentType]);
@@ -148,8 +146,8 @@ function Chart({ segmentType, tankProps }: ChartProps) {
       <svg ref={svgRef} />
       {hoveredSegment && (
         <div
-          className="absolute pointer-events-none bg-white border border-gray-200 rounded-lg shadow-lg p-3 text-sm"
-          style={{ left: hoveredSegment.x + 200, top: hoveredSegment.y + 170 }}
+          className="fixed pointer-events-none bg-white border border-gray-200 rounded-lg shadow-lg p-3 text-sm"
+          style={{ left: hoveredSegment.x + 12, top: hoveredSegment.y + 12 }}
         >
           <p className="font-semibold">Tank {hoveredSegment.tank}: {getSessions({ ...tankProps, tanks: [hoveredSegment.tank]}).length} cycles</p>
           <p className="text-gray-500">Average {segmentType} saved per cycle: {avgSessions(segmentType, hoveredSegment.tank, "savings")}</p>
@@ -173,9 +171,9 @@ export function Dashboard(props: TankProps) {
   }
 
   return (
-    <div id="segment-container" className="w-full min-h-full flex flex-1 flex-row gap-4">
+    <div id="segment-container" className="w-full min-h-full flex flex-1 md:flex-row flex-col gap-4">
 
-        <div id="metrics-display" className="w-[30dvw] min-h-full flex flex-col gap-4 justify-between
+        <div id="metrics-display" className="w-full min-h-full flex flex-1 flex-col gap-4 justify-between
                                             *:w-full *:flex *:flex-col *:flex-1 *:p-6 *:gap-2 *:shadow-default *:rounded-lg">
           <Segment segmentType="water" tankStats={tankStats} />
           <Segment segmentType="energy" tankStats={tankStats} />
