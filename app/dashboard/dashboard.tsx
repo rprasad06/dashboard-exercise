@@ -4,6 +4,7 @@ import { useRef, useEffect, useState } from "react";
 import * as d3 from "d3";
 import { getTankStats } from "./useTankData";
 import type { TankProps, TankStats } from "./useTankData";
+import { getSessions } from "./useTankData";
 import { Select,
   SelectContent,
   SelectGroup,
@@ -77,6 +78,22 @@ function Chart({ segmentType, tankProps }: ChartProps) {
     value: getTankStats({ ...tankProps, tanks: [tank] }).totalSavings[segmentType],
   }));
 
+  function avgSessions(segmentType: "water" | "energy" | "time", tank: number, metricType: "savings" | "total") {
+    const s = getSessions({ ...tankProps, tanks: [tank] });
+    if (s.length === 0) return 0;
+
+    const key = (metricType === "savings") ? 
+                { water: "savingsWater", energy: "savingsEnergy", time: "savingsTime" } as const :
+                { water: "metricsWater", energy: "metricsEnergy", time: "metricsTime" } as const;
+
+    const rawAvg = s.reduce((sum, session) => sum + session[key[segmentType]], 0) / s.length;
+    switch (segmentType) {
+      case "time":   return formatSeconds(rawAvg);
+      case "water":  return Number(rawAvg.toFixed(2)).toLocaleString() + " gal";
+      case "energy": return Number(rawAvg.toFixed(2)).toLocaleString() + " kWh";
+    }
+  }
+
   useEffect(() => {
     if (!svgRef.current) return;
 
@@ -127,16 +144,16 @@ function Chart({ segmentType, tankProps }: ChartProps) {
   }, [data, segmentType]);
 
   return (
-    <div className="relative w-[300px] h-[300px]">
+    <div className="relative w-full h-full overflow-visible flex items-center justify-center">
       <svg ref={svgRef} />
       {hoveredSegment && (
         <div
           className="absolute pointer-events-none bg-white border border-gray-200 rounded-lg shadow-lg p-3 text-sm"
-          style={{ left: hoveredSegment.x + 12, top: hoveredSegment.y - 10 }}
+          style={{ left: hoveredSegment.x + 200, top: hoveredSegment.y + 170 }}
         >
-          <p className="font-semibold">Tank {hoveredSegment.tank}</p>
-          <p className="text-gray-500">Average cycle {segmentType} usage: </p>
-          <p className="text-gray-500">Placeholder info line 2</p>
+          <p className="font-semibold">Tank {hoveredSegment.tank}: {getSessions({ ...tankProps, tanks: [hoveredSegment.tank]}).length} cycles</p>
+          <p className="text-gray-500">Average cycle {segmentType} savings: {avgSessions(segmentType, hoveredSegment.tank, "savings")}</p>
+          <p className="text-gray-500">Average cycle {segmentType} usage: {avgSessions(segmentType, hoveredSegment.tank, "total")}</p>
         </div>
       )}
     </div>
@@ -158,7 +175,7 @@ export function Dashboard(props: TankProps) {
         </div>
         <div id="chart-display" className="min-h-full flex flex-1 p-4 flex-col justify-center shadow-default rounded-lg">
           <div className="flex flex-row gap-4 items-center">
-            <span>Displaying relative</span>
+            <span>Displaying</span>
             <Select value={segmentType} onValueChange={(v) => setSegmentType(v as "water" | "energy" | "time")}>
               <SelectTrigger className="w-[180px]">
                 <SelectValue placeholder="Select metric..." />
