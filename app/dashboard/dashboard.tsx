@@ -70,6 +70,7 @@ function Segment({ segmentType, tankStats }: SegmentProps) {
 
 function Chart({ segmentType, tankProps }: ChartProps) {
   const svgRef = useRef<SVGSVGElement>(null);
+  const [hoveredSegment, setHoveredSegment] = useState<{ tank: number; x: number; y: number } | null>(null);
 
   const data = tankProps.tanks.map((tank) => ({
     tank,
@@ -89,8 +90,6 @@ function Chart({ segmentType, tankProps }: ChartProps) {
 
     const g = svg.append("g").attr("transform", `translate(${width / 2}, ${height / 2})`);
 
-
-
     const pie = d3.pie<{ tank: number; value: number }>().value((d) => d.value).sort(null);
     const arc = d3.arc<d3.PieArcDatum<{ tank: number; value: number }>>()
       .innerRadius(radius * 0.5)
@@ -103,7 +102,12 @@ function Chart({ segmentType, tankProps }: ChartProps) {
       .attr("d", arc)
       .attr("fill", (d) => d3.schemeTableau10[d.data.tank - 1])
       .attr("stroke", "white")
-      .attr("stroke-width", 2);
+      .attr("stroke-width", 2)
+      .on("mousemove", (event: MouseEvent, d) => {
+        const rect = svgRef.current!.getBoundingClientRect();
+        setHoveredSegment({ tank: d.data.tank, x: event.clientX - rect.left, y: event.clientY - rect.top });
+      })
+      .on("mouseleave", () => setHoveredSegment(null));
 
     g.selectAll("text")
       .data(pie(data))
@@ -114,10 +118,29 @@ function Chart({ segmentType, tankProps }: ChartProps) {
       .attr("dominant-baseline", "middle")
       .attr("font-size", "12px")
       .attr("fill", "white")
-      .text((d) => `Tank ${d.data.tank}`);
+      .text((d) => `Tank ${d.data.tank}`)
+      .on("mousemove", (event: MouseEvent, d) => {
+        const rect = svgRef.current!.getBoundingClientRect();
+        setHoveredSegment({ tank: d.data.tank, x: event.clientX - rect.left, y: event.clientY - rect.top });
+      })
+      .on("mouseleave", () => setHoveredSegment(null));
   }, [data, segmentType]);
 
-  return <svg ref={svgRef} />;
+  return (
+    <div className="relative w-[300px] h-[300px]">
+      <svg ref={svgRef} />
+      {hoveredSegment && (
+        <div
+          className="absolute pointer-events-none bg-white border border-gray-200 rounded-lg shadow-lg p-3 text-sm"
+          style={{ left: hoveredSegment.x + 12, top: hoveredSegment.y - 10 }}
+        >
+          <p className="font-semibold">Tank {hoveredSegment.tank}</p>
+          <p className="text-gray-500">Average cycle {segmentType} usage: </p>
+          <p className="text-gray-500">Placeholder info line 2</p>
+        </div>
+      )}
+    </div>
+  );
 }
 
 export function Dashboard(props: TankProps) {
@@ -134,20 +157,24 @@ export function Dashboard(props: TankProps) {
           <Segment segmentType="time" tankStats={tankStats} />
         </div>
         <div id="chart-display" className="min-h-full flex flex-1 p-4 flex-col justify-center shadow-default rounded-lg">
-          <Select value={segmentType} onValueChange={(v) => setSegmentType(v as "water" | "energy" | "time")}>
-            <SelectTrigger className="w-[180px]">
-              <SelectValue placeholder="Select metric..." />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                <SelectItem value="water">Water</SelectItem>
-                <SelectItem value="energy">Energy</SelectItem>
-                <SelectItem value="time">Time</SelectItem>
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-          <div className="flex flex-1 flex-col items-center justify-center">
-            <Chart segmentType={segmentType} tankProps={props} />
+          <div className="flex flex-row gap-4 items-center">
+            <span>Displaying relative</span>
+            <Select value={segmentType} onValueChange={(v) => setSegmentType(v as "water" | "energy" | "time")}>
+              <SelectTrigger className="w-[180px]">
+                <SelectValue placeholder="Select metric..." />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectGroup>
+                  <SelectItem value="water">water</SelectItem>
+                  <SelectItem value="energy">energy</SelectItem>
+                  <SelectItem value="time">time</SelectItem>
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+            <span>savings</span>
+          </div>
+          <div className="min-w-full flex flex-1 flex-col items-center justify-center">
+            <Chart segmentType={segmentType} tankProps={props}/>
           </div>
         </div>
       </div>

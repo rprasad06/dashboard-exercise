@@ -43,7 +43,7 @@ export function Homepage() {
             {ALL_TANKS.map((tank) => (
               <ToggleGroupItem key={tank} value={String(tank)}
                 style={{ ["--pressed-color" as string]: colors[tank - 1] }}
-                className="aria-pressed:bg-[var(--pressed-color)]"
+                className="aria-pressed:bg-[var(--pressed-color)] aria-pressed:text-white"
               >
                 Tank {tank}
               </ToggleGroupItem>
