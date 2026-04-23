@@ -162,7 +162,9 @@ export function Dashboard(props: TankProps) {
   const tankStats = getTankStats(props);
   const [segmentType, setSegmentType] = useState<"water" | "energy" | "time">("water");
 
-  if (getSessions(props).length == 0) {
+  const numSessions = getSessions(props).length;
+
+  if (numSessions == 0) {
     return (
       <div className="w-full min-h-full flex flex-1 flex-row items-center justify-center">
         No data - please adjust filters.
@@ -194,7 +196,7 @@ export function Dashboard(props: TankProps) {
                 </SelectGroup>
               </SelectContent>
             </Select>
-            <span>savings</span>
+            <span>savings across {numSessions} cycles</span>
           </div>
           <div className="min-w-full flex flex-1 flex-col items-center justify-center">
             <Chart segmentType={segmentType} tankProps={props}/>
