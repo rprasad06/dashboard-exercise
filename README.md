@@ -1,11 +1,12 @@
-# Laminar Exercise - Tank Dashboard
+# Exercise - Tank Dashboard
 
 By Rahul Prasad
-For Laminar 
+
+This dashboard was built for a coding challenge as part of an interview process. I've removed the name of the company from the project. Data is synthetic. 
 
 ## What it does
 
-The dashboard displays total and savings metrics for tank cycles, specifically highlighting Laminar's impact on resource saving.
+The dashboard displays total and savings metrics for tank cycles, specifically highlighting ---'s impact on resource saving.
 
 - Metrics panel: total savings and usage for water (gal), energy (kWh), and cycle time, plus the percentage reduction vs. baseline
 - Donut chart: relative savings contribution broken down by tank for a chosen metric; hover any segment for per-tank averages
